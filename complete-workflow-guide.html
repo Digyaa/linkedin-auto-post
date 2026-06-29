@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Autopilot - Complete Workflow Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .mermaid {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: -20px;
+            width: 2px;
+            background: #e5e7eb;
+        }
+        .timeline-item:last-child::before {
+            bottom: 0;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 11px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.875rem;
+            overflow-x: auto;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .nav-active {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3b82f6;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        .scroll-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white p-6 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl font-bold mb-2">🚀 LinkedIn Autopilot</h1>
+            <p class="text-xl text-blue-100">Complete Interactive Workflow Guide & Documentation</p>
+            <div class="mt-4 flex flex-wrap gap-4">
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">⚡ Async Architecture</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">🤖 AI Integration</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">📊 Real-time Monitoring</span>
+                <span class="bg-white/20 px-3 py-1 rounded-full text-sm">🔄 Queue Processing</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Start Banner -->
+    <div class="bg-green-50 border-l-4 border-green-500 p-4 m-6">
+        <div class="flex items-center">
+            <i class="fas fa-rocket text-green-500 text-xl mr-3"></i>
+            <div>
+                <h3 class="font-semibold text-green-800">Quick Start</h3>
+                <p class="text-green-700 text-sm">Double-click this file to open in browser, or use: <code class="bg-green-100 px-2 py-1 rounded">open complete-workflow-guide.html</code></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 py-3">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="showSection('overview')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="overview">
+                    <i class="fas fa-home mr-2"></i>Overview
+                </button>
+                <button onclick="showSection('workflow')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="workflow">
+                    <i class="fas fa-project-diagram mr-2"></i>Workflow Guide
+                </button>
+                <button onclick="showSection('architecture')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="architecture">
+                    <i class="fas fa-sitemap mr-2"></i>Architecture
+                </button>
+                <button onclick="showSection('apis')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="apis">
+                    <i class="fas fa-plug mr-2"></i>APIs
+                </button>
+                <button onclick="showSection('database')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="database">
+                    <i class="fas fa-database mr-2"></i>Database
+                </button>
+                <button onclick="showSection('worker')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="worker">
+                    <i class="fas fa-cogs mr-2"></i>Worker
+                </button>
+                <button onclick="showSection('cheatsheet')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="cheatsheet">
+                    <i class="fas fa-list-alt mr-2"></i>Cheat Sheet
+                </button>
+                <button onclick="showSection('testing')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="testing">
+                    <i class="fas fa-vial mr-2"></i>Testing
+                </button>
+                <button onclick="showSection('monitoring')" class="nav-btn px-4 py-2 rounded-lg transition-all duration-200" data-section="monitoring">
+                    <i class="fas fa-chart-line mr-2"></i>Monitoring
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="content-section">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🏗️ System Overview</h2>
+                
+                <!-- Architecture Diagram -->
+                <div class="mb-8">
+                    <div class="mermaid">
+                        graph TB
+                            subgraph "Client Layer"
+                                A[📱 React/Vue App]
+                                B[🌐 HTTP Client]
+                                C[🔄 Status Poller]
+                            end
+                            
+                            subgraph "API Layer"
+                                D[⚡ NestJS Server]
+                                E[📝 Topics Controller]
+                                F[📄 Drafts Controller]
+                                G[📊 Queue Controller]
+                            end
+                            
+                            subgraph "Queue Layer"
+                                H[📋 BullMQ Queue]
+                                I[💾 Redis Store]
+                                J[🤖 Worker Process]
+                            end
+                            
+                            subgraph "AI Layer"
+                                K[🧠 AI Service]
+                            end
+                            
+                            subgraph "Data Layer"
+                                PrismaService[🗄️ PrismaService]
+                                PostgreSQL[🐘 PostgreSQL]
+                            end
+                            
+                            Client --> TopicsController
+                            Client --> DraftStatusController
+                            Client --> QueueController
+                            
+                            TopicsController --> GeneratePostQueue
+                            GeneratePostQueue --> Redis
+                            
+                            GeneratePostQueue --> GeneratePostProcessor
+                            GeneratePostProcessor --> PrismaService
+                            GeneratePostProcessor --> AiService
+                            
+                            AiService --> Ollama
+                            Ollama --> Llama3
+                            
+                            GeneratePostProcessor --> PrismaService
+                            PrismaService --> PostgreSQL
+                            
+                            DraftStatusController --> PrismaService
+                            QueueController --> GeneratePostQueue
+                            
+                            style Client fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+                            style TopicsController fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+                            style DraftStatusController fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+                            style QueueController fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+                            style GeneratePostQueue fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+                            style Redis fill:#f1f8e9,stroke:#689f38,stroke-width:2px
+                            style GeneratePostProcessor fill:#fdf2e9,stroke:#e65100,stroke-width:2px
+                            style AiService fill:#faf5ff,stroke:#6200ea,stroke-width:2px
+                            style Ollama fill:#e0f2f1,stroke:#00796b,stroke-width:2px
+                            style PrismaService fill:#fbe9e7,stroke:#d84315,stroke-width:2px
+                            style PostgreSQL fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px
+                    </div>
+                </div>
+
+                <!-- Key Benefits -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-green-50 to-green-100 border border-green-200 rounded-xl p-6 card-hover">
+                        <div class="text-green-600 text-3xl mb-3">⚡</div>
+                        <h3 class="text-lg font-semibold text-green-800 mb-2">Non-blocking API</h3>
+                        <p class="text-green-600">Immediate response in 50ms instead of waiting 20 seconds for AI generation</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-xl p-6 card-hover">
+                        <div class="text-blue-600 text-3xl mb-3">📈</div>
+                        <h3 class="text-lg font-semibold text-blue-800 mb-2">Scalable Architecture</h3>
+                        <p class="text-blue-600">Workers scale independently of API servers, handle thousands of requests</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 rounded-xl p-6 card-hover">
+                        <div class="text-purple-600 text-3xl mb-3">🔄</div>
+                        <h3 class="text-lg font-semibold text-purple-800 mb-2">Smart Retries</h3>
+                        <p class="text-purple-600">Automatic error recovery with exponential backoff and dead letter queue</p>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6">
+                    <h3 class="text-xl font-semibold mb-4">📊 Performance Metrics</h3>
+                    <p class="text-sm text-gray-600 mb-4">Metrics will be populated from actual monitoring data</p>
+                    <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-indigo-600">--</div>
+                            <div class="text-sm text-gray-600">Queue Response</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">--</div>
+                            <div class="text-sm text-gray-600">Status Check</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">--</div>
+                            <div class="text-sm text-gray-600">AI Generation</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-orange-600">--</div>
+                            <div class="text-sm text-gray-600">Requests/sec</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600">--</div>
+                            <div class="text-sm text-gray-600">Retry Attempts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Guide Section -->
+        <section id="workflow" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🔄 Complete Workflow Guide</h2>
+                
+                <!-- Data Flow Diagram -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">📊 Complete Data Flow Diagram</h3>
+                    <div class="mermaid">
+                        sequenceDiagram
+                            participant Client as 📱 Client
+                            participant TopicsController as 📮 TopicsController
+                            participant GeneratePostQueue as �️ generate-post Queue
+                            participant Redis as 💾 Redis
+                            participant GeneratePostProcessor as 🤖 GeneratePostProcessor
+                            participant PrismaService as 🗄️ PrismaService
+                            participant PostgreSQL as 🐘 PostgreSQL
+                            participant AiService as 🧠 AiService
+                            participant Ollama as 🦙 Ollama
+                            participant DraftStatusController as � DraftStatusController
+                            
+                            Note over Client,DraftStatusController: 1. Queue Draft Generation Request
+                            Client->>TopicsController: POST /topics/1/generate
+                            TopicsController->>GeneratePostQueue: add('generate-draft', {topicId: 1})
+                            GeneratePostQueue->>Redis: Store job in Redis
+                            GeneratePostQueue->>TopicsController: Return jobId: 123
+                            TopicsController->>Client: {message: "queued", jobId: 123, topicId: 1}
+                            
+                            Note over GeneratePostProcessor,PostgreSQL: 2. Background Worker Processing
+                            GeneratePostQueue->>GeneratePostProcessor: Process job
+                            GeneratePostProcessor->>PrismaService: topic.findUnique({where: {id: 1}})
+                            PrismaService->>PostgreSQL: SELECT * FROM topics WHERE id = 1
+                            PostgreSQL->>PrismaService: Return topic data
+                            PrismaService->>GeneratePostProcessor: Topic {id: 1, title, details}
+                            
+                            GeneratePostProcessor->>PrismaService: draft.create({topicId: 1, status: 'GENERATING'})
+                            PrismaService->>PostgreSQL: INSERT INTO drafts (topicId, status)
+                            PostgreSQL->>PrismaService: Return draft {id: 456}
+                            PrismaService->>GeneratePostProcessor: Draft created
+                            
+                            GeneratePostProcessor->>AiService: generateLinkedinPost(title, details)
+                            AiService->>Ollama: POST /api/generate {model: "llama3", prompt}
+                            Ollama->>AiService: Generated content
+                            AiService->>GeneratePostProcessor: Return content + aiStartTime
+                            
+                            GeneratePostProcessor->>PrismaService: draft.update({id: 456, content, status: 'COMPLETED', aiResponseTime: 15420})
+                            PrismaService->>PostgreSQL: UPDATE drafts SET content, status, aiResponseTime
+                            PostgreSQL->>PrismaService: Update successful
+                            PrismaService->>GeneratePostProcessor: Draft updated
+                            
+                            Note over Client,DraftStatusController: 3. Status Polling Loop
+                            loop Every 2 seconds
+                                Client->>DraftStatusController: GET /draft-status/topic/1/latest
+                                DraftStatusController->>PrismaService: draft.findFirst({where: {topicId: 1}, orderBy: {createdAt: 'desc'}})
+                                PrismaService->>PostgreSQL: SELECT * FROM drafts WHERE topicId = 1 ORDER BY createdAt DESC
+                                PostgreSQL->>PrismaService: Return latest draft
+                                PrismaService->>DraftStatusController: Draft {status, content, aiResponseTime}
+                                DraftStatusController->>Client: {topicId: 1, draftId: 456, status: 'COMPLETED', aiResponseTime: 15420, data: {content, preview}}
+                            end
+                            
+                            Note over Client,PostgreSQL: 4. Error Handling
+                            alt AI Service Error
+                                GeneratePostProcessor->>PrismaService: draft.updateMany({where: {topicId: 1, status: 'GENERATING'}, data: {status: 'FAILED'}})
+                                PrismaService->>PostgreSQL: UPDATE drafts SET status = 'FAILED'
+                                PostgreSQL->>PrismaService: Update successful
+                                GeneratePostProcessor->>GeneratePostQueue: Job failed (retry logic)
+                                GeneratePostQueue->>Redis: Retry job with exponential backoff
+                            end
+                    </div>
+                </div>
+
+                <!-- Request Lifecycle -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🔄 Request Lifecycle</h3>
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <div class="space-y-6">
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-green-500"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">1. USER ACTION</span>
+                                        <span class="text-sm text-gray-500">Client Side</span>
+                                    </div>
+                                    <p class="text-gray-600">User clicks "Generate Draft" button in the UI</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-blue-500"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">2. API CALL (50ms)</span>
+                                        <span class="text-sm text-gray-500">Immediate Response</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-2">POST /topics/1/generate → BullMQ Queue</p>
+                                    <div class="code-block text-xs">
+{"message": "Draft generation queued", "jobId": "123", "topicId": 1}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-purple-500 animate-pulse-slow"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">3. BACKGROUND PROCESSING (10-20s)</span>
+                                        <span class="text-sm text-gray-500">Async Processing</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-2">Worker → AI Service → Ollama → Database</p>
+                                    <ul class="text-sm text-gray-600 ml-4">
+                                        <li>• Fetch topic from database</li>
+                                        <li>• Create draft with status "GENERATING"</li>
+                                        <li>• Call AI service (track timing)</li>
+                                        <li>• Store result with aiResponseTime</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-orange-500"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">4. STATUS POLLING (Every 2s)</span>
+                                        <span class="text-sm text-gray-500">Client Checks</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-2">GET /draft-status/topic/1/latest</p>
+                                    <div class="code-block text-xs">
+{"status": "GENERATING", "isCompleted": false, "aiResponseTime": null}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-green-500"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">5. COMPLETION</span>
+                                        <span class="text-sm text-gray-500">Result Ready</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-2">GET /draft-status/topic/1/latest → Completed</p>
+                                    <div class="code-block text-xs">
+{"status": "COMPLETED", "isCompleted": true, "aiResponseTime": 15420}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot bg-indigo-500"></div>
+                                <div class="bg-white border rounded-lg p-4 card-hover">
+                                    <div class="flex justify-between items-center mb-2">
+                                        <span class="font-semibold">6. CONTENT DISPLAY</span>
+                                        <span class="text-sm text-gray-500">Full Content</span>
+                                    </div>
+                                    <p class="text-gray-600 mb-2">GET /drafts/123 → Full LinkedIn post</p>
+                                    <div class="code-block text-xs">
+{"id": 123, "content": "Full LinkedIn post...", "aiResponseTime": 15420}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Queue Job Lifecycle -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">📋 Queue Job Lifecycle</h3>
+                    <div class="mermaid">
+                        stateDiagram
+                            [*] --> Waiting
+                            Waiting --> Active: Worker picks up
+                            Active --> Completed: Success
+                            Active --> Failed: Error
+                            Failed --> Waiting: Retry attempt
+                            Failed --> Dead: Max retries
+                            Completed --> [*]
+                            Dead --> [*]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🏗️ Architecture Diagrams</h2>
+                
+                <!-- System Architecture -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">Complete System Architecture</h3>
+                    <div class="bg-white border-2 border-gray-200 rounded-lg p-6 overflow-x-auto">
+                        <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+                            <!-- Frontend -->
+                            <div class="bg-blue-100 border-2 border-blue-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">📱</div>
+                                <div class="font-semibold text-sm">React App</div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="text-2xl text-gray-400">→</div>
+                            
+                            <!-- Backend -->
+                            <div class="bg-purple-100 border-2 border-purple-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">⚡</div>
+                                <div class="font-semibold text-sm">NestJS API</div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="text-2xl text-gray-400">→</div>
+                            
+                            <!-- Queue -->
+                            <div class="bg-yellow-100 border-2 border-yellow-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">�</div>
+                                <div class="font-semibold text-sm">BullMQ Queue</div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="text-2xl text-gray-400">→</div>
+                            
+                            <!-- Worker -->
+                            <div class="bg-green-100 border-2 border-green-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">🤖</div>
+                                <div class="font-semibold text-sm">Worker Process</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Second Row -->
+                        <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4 mt-6">
+                            <!-- AI Service -->
+                            <div class="bg-red-100 border-2 border-red-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">🧠</div>
+                                <div class="font-semibold text-sm">AI Service</div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="text-2xl text-gray-400">→</div>
+                            
+                            <!-- Ollama -->
+                            <div class="bg-orange-100 border-2 border-orange-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">🦙</div>
+                                <div class="font-semibold text-sm">Ollama AI</div>
+                            </div>
+                            
+                            <!-- Prisma -->
+                            <div class="bg-teal-100 border-2 border-teal-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">🗄️</div>
+                                <div class="font-semibold text-sm">Prisma ORM</div>
+                            </div>
+                            
+                            <!-- Arrow -->
+                            <div class="text-2xl text-gray-400">→</div>
+                            
+                            <!-- PostgreSQL -->
+                            <div class="bg-indigo-100 border-2 border-indigo-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">🐘</div>
+                                <div class="font-semibold text-sm">PostgreSQL</div>
+                            </div>
+                            
+                            <!-- Redis -->
+                            <div class="bg-cyan-100 border-2 border-cyan-300 rounded-lg p-4 text-center min-w-[120px]">
+                                <div class="text-2xl mb-2">💾</div>
+                                <div class="font-semibold text-sm">Redis</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Connections Legend -->
+                        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-semibold mb-2">Data Flow:</h4>
+                            <div class="text-sm space-y-1">
+                                <p>📱 Client → ⚡ API → 📋 Queue → 🤖 Worker</p>
+                                <p>🤖 Worker → 🧠 AI Service → 🦙 Ollama (AI Generation)</p>
+                                <p>🤖 Worker → 🗄️ Prisma → 🐘 PostgreSQL (Data Storage)</p>
+                                <p>📋 Queue ↔ 💾 Redis (Queue Storage)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Component Interactions -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🔄 Component Interactions</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-blue-800 mb-3">Synchronous Flow</h4>
+                            <div class="space-y-2 text-sm">
+                                <p>📱 Client → ⚡ API → 🗄️ Database</p>
+                                <p>⏱️ Response time: 10-100ms</p>
+                                <p>🔄 Operations: Create topic, Get drafts, Check status</p>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <h4 class="font-semibold text-purple-800 mb-3">Asynchronous Flow</h4>
+                            <div class="space-y-2 text-sm">
+                                <p>📱 Client → ⚡ API → 📋 Queue (50ms)</p>
+                                <p>🤖 Worker → 🧠 AI → 🗄️ Database (15s)</p>
+                                <p>🔄 Client polls for completion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technology Stack -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🛠️ Technology Stack</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Frontend</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• React/Vue.js</li>
+                                <li>• HTTP Client (Axios/Fetch)</li>
+                                <li>• Status Polling</li>
+                            </ul>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Backend</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• NestJS Framework</li>
+                                <li>• TypeScript</li>
+                                <li>• BullMQ + Redis</li>
+                                <li>• Prisma ORM</li>
+                            </ul>
+                        </div>
+                        <div class="border rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Infrastructure</h4>
+                            <ul class="text-sm text-gray-600 space-y-1">
+                                <li>• PostgreSQL Database</li>
+                                <li>• Redis (Queue Storage)</li>
+                                <li>• Ollama AI Server</li>
+                                <li>• Llama3 Model</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APIs Section -->
+        <section id="apis" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🔌 API Endpoints</h2>
+                
+                <!-- API Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="border-2 border-gray-200 rounded-xl p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg">Create Topic</h3>
+                            <span class="bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full font-medium">POST</span>
+                        </div>
+                        <code class="text-sm bg-gray-100 p-2 rounded block mb-3">/topics</code>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="font-medium text-sm mb-1">Request:</p>
+                                <div class="code-block text-xs">{
+  "title": "Retry booking architecture",
+  "details": ["supplier timeout", "duplicate booking"]
+}</div>
+                            </div>
+                            <div>
+                                <p class="font-medium text-sm mb-1">Response (100ms):</p>
+                                <div class="code-block text-xs">{
+  "id": 1,
+  "title": "Retry booking architecture",
+  "details": ["supplier timeout", "duplicate booking"],
+  "status": "PENDING",
+  "createdAt": "2026-05-10T03:30:00Z"
+}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-gray-200 rounded-xl p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg">Generate Draft</h3>
+                            <span class="bg-green-100 text-green-800 text-sm px-3 py-1 rounded-full font-medium">POST</span>
+                        </div>
+                        <code class="text-sm bg-gray-100 p-2 rounded block mb-3">/topics/:id/generate</code>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="font-medium text-sm mb-1">Response (50ms):</p>
+                                <div class="code-block text-xs">{
+  "message": "Draft generation queued",
+  "jobId": "123",
+  "topicId": 1
+}</div>
+                            </div>
+                            <div class="bg-blue-50 p-3 rounded text-sm">
+                                <p class="text-blue-800">⚡ Immediate response - AI processes in background</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-gray-200 rounded-xl p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg">Check Status</h3>
+                            <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium">GET</span>
+                        </div>
+                        <code class="text-sm bg-gray-100 p-2 rounded block mb-3">/draft-status/topic/:id/latest</code>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="font-medium text-sm mb-1">Response (10ms):</p>
+                                <div class="code-block text-xs">{
+  "topicId": 1,
+  "draftId": 123,
+  "status": "COMPLETED",
+  "isCompleted": true,
+  "aiResponseTime": 15420,
+  "data": {
+    "content": "LinkedIn post content...",
+    "preview": "First 200 characters..."
+  }
+}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-gray-200 rounded-xl p-6 card-hover">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-semibold text-lg">Get Content</h3>
+                            <span class="bg-blue-100 text-blue-800 text-sm px-3 py-1 rounded-full font-medium">GET</span>
+                        </div>
+                        <code class="text-sm bg-gray-100 p-2 rounded block mb-3">/drafts/:id</code>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="font-medium text-sm mb-1">Response (10ms):</p>
+                                <div class="code-block text-xs">{
+  "id": 123,
+  "topicId": 1,
+  "content": "Full LinkedIn post content...",
+  "status": "COMPLETED",
+  "aiResponseTime": 15420,
+  "createdAt": "2026-05-09T21:59:29.734Z",
+  "updatedAt": "2026-05-09T22:02:28.213Z",
+  "topic": {
+    "id": 1,
+    "title": "Retry booking architecture",
+    "details": ["supplier timeout", "duplicate booking"]
+  }
+}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Endpoints -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">📊 Additional Endpoints</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /topics</code>
+                            <p class="text-sm text-gray-600 mt-1">List all topics with drafts</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /drafts</code>
+                            <p class="text-sm text-gray-600 mt-1">List all drafts with topic info</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /draft-status/:id</code>
+                            <p class="text-sm text-gray-600 mt-1">Check specific draft status</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /drafts/topic/:topicId</code>
+                            <p class="text-sm text-gray-600 mt-1">Get drafts for specific topic</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /queue/status</code>
+                            <p class="text-sm text-gray-600 mt-1">Monitor queue health</p>
+                        </div>
+                        <div class="bg-white rounded-lg p-4">
+                            <code class="text-sm">GET /queue/job/:jobId</code>
+                            <p class="text-sm text-gray-600 mt-1">Track specific job</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Section -->
+        <section id="database" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🗄️ Database Schema</h2>
+                
+                <!-- ER Diagram -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">Database Relationship Diagram</h3>
+                    <div class="bg-white border-2 border-gray-200 rounded-lg p-6">
+                        <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                            <!-- Topic Table -->
+                            <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 min-w-[300px]">
+                                <h4 class="font-bold text-lg mb-4 text-blue-800">📚 Topic</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">id</span>
+                                        <span class="text-blue-600 font-semibold">PK</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">title</span>
+                                        <span class="text-gray-600">String</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">details</span>
+                                        <span class="text-gray-600">Json</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">status</span>
+                                        <span class="text-gray-600">String</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">createdAt</span>
+                                        <span class="text-gray-600">DateTime</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Relationship Arrow -->
+                            <div class="text-4xl text-gray-400">←→</div>
+                            
+                            <!-- Draft Table -->
+                            <div class="bg-green-50 border-2 border-green-200 rounded-lg p-6 min-w-[300px]">
+                                <h4 class="font-bold text-lg mb-4 text-green-800">📄 Draft</h4>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">id</span>
+                                        <span class="text-green-600 font-semibold">PK</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">topicId</span>
+                                        <span class="text-green-600 font-semibold">FK</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">content</span>
+                                        <span class="text-gray-600">String?</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">status</span>
+                                        <span class="text-gray-600">String</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">aiResponseTime</span>
+                                        <span class="text-gray-600">Int?</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">createdAt</span>
+                                        <span class="text-gray-600">DateTime</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="font-mono bg-white px-2 py-1 rounded">updatedAt</span>
+                                        <span class="text-gray-600">DateTime</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Relationship Description -->
+                        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-semibold mb-2">Relationship:</h4>
+                            <p class="text-sm"><strong>Topic</strong> has many <strong>Drafts</strong> (One-to-Many)</p>
+                            <p class="text-sm text-gray-600">Each topic can have multiple draft generations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Structures -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="border-2 border-gray-200 rounded-xl p-6">
+                        <h3 class="font-semibold text-xl mb-4">📚 Topics Table</h3>
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="text-left p-3 font-semibold">Column</th>
+                                    <th class="text-left p-3 font-semibold">Type</th>
+                                    <th class="text-left p-3 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">id</td>
+                                    <td class="p-3 text-xs">INT</td>
+                                    <td class="p-3 text-xs">Primary Key, Auto-increment</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">title</td>
+                                    <td class="p-3 text-xs">STRING</td>
+                                    <td class="p-3 text-xs">Topic title for AI generation</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">details</td>
+                                    <td class="p-3 text-xs">JSON</td>
+                                    <td class="p-3 text-xs">Array of topic details</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">status</td>
+                                    <td class="p-3 text-xs">STRING</td>
+                                    <td class="p-3 text-xs">PENDING/ACTIVE status</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">createdAt</td>
+                                    <td class="p-3 text-xs">DATETIME</td>
+                                    <td class="p-3 text-xs">Creation timestamp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="border-2 border-gray-200 rounded-xl p-6">
+                        <h3 class="font-semibold text-xl mb-4">📄 Drafts Table</h3>
+                        <table class="w-full text-sm">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="text-left p-3 font-semibold">Column</th>
+                                    <th class="text-left p-3 font-semibold">Type</th>
+                                    <th class="text-left p-3 font-semibold">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">id</td>
+                                    <td class="p-3 text-xs">INT</td>
+                                    <td class="p-3 text-xs">Primary Key, Auto-increment</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">topicId</td>
+                                    <td class="p-3 text-xs">INT</td>
+                                    <td class="p-3 text-xs">Foreign Key to Topics.id</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">content</td>
+                                    <td class="p-3 text-xs">STRING</td>
+                                    <td class="p-3 text-xs">Generated LinkedIn content</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">status</td>
+                                    <td class="p-3 text-xs">STRING</td>
+                                    <td class="p-3 text-xs">GENERATING/COMPLETED/FAILED</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">aiResponseTime</td>
+                                    <td class="p-3 text-xs">INT</td>
+                                    <td class="p-3 text-xs">AI generation time in milliseconds</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">createdAt</td>
+                                    <td class="p-3 text-xs">DATETIME</td>
+                                    <td class="p-3 text-xs">Draft creation timestamp</td>
+                                </tr>
+                                <tr class="border-t">
+                                    <td class="p-3 font-mono text-xs bg-gray-100 rounded">updatedAt</td>
+                                    <td class="p-3 text-xs">DATETIME</td>
+                                    <td class="p-3 text-xs">Last update timestamp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sample Data -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">📋 Database Schema</h3>
+                    <p class="text-sm text-gray-600 mb-4">Data will be populated from actual database when running</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-medium mb-2">Topic Table Structure:</h4>
+                            <div class="bg-white border rounded p-3 font-mono text-xs">
+┌─────┬──────────────────────┬──────────────────────────────────┬────────┬─────────────────────┐<br>
+│ id  │ title                 │ details                           │ status │ createdAt           │<br>
+├─────┼──────────────────────┼──────────────────────────────────┼────────┼─────────────────────┤<br>
+│ PK  │ String                │ Json                              │ String │ DateTime           │<br>
+│     │ (Topic title)         │ (Array of details)                │ (Status)│ (Auto-generated)   │<br>
+└─────┴──────────────────────┴──────────────────────────────────┴────────┴─────────────────────┘
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Draft Table Structure:</h4>
+                            <div class="bg-white border rounded p-3 font-mono text-xs">
+┌─────┬─────────┬──────────────────────────────────┬──────────┬─────────┬─────────────────────┐<br>
+│ id  │ topicId │ content                          │ status   │ aiTime  │ createdAt           │<br>
+├─────┼─────────┼──────────────────────────────────┼──────────┼─────────┼─────────────────────┤<br>
+│ PK  │ FK      │ String?                          │ String    │ Int?    │ DateTime           │<br>
+│     │         │ (Generated content)               │ (Status) │ (ms)    │ (Auto-generated)   │<br>
+└─────┴─────────┴──────────────────────────────────┴──────────┴─────────┴─────────────────────┘
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worker Section -->
+        <section id="worker" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">⚙️ Worker Process</h2>
+                
+                <!-- Worker State Diagram -->
+                <div class="mb-8">
+                    <div class="mermaid">
+                        stateDiagram
+                            [*] --> JobReceived: New job in queue
+                            JobReceived --> FetchTopic: Get topic data
+                            FetchTopic --> CreateDraft: Insert GENERATING draft
+                            CreateDraft --> CallAI: Start AI generation
+                            CallAI --> UpdateDraft: Store result
+                            UpdateDraft --> JobComplete: Mark job done
+                            JobComplete --> [*]: Ready for next job
+                            
+                            CallAI --> JobFailed: AI error
+                            UpdateDraft --> JobFailed: DB error
+                            JobFailed --> RetryAttempt: Retry logic
+                            RetryAttempt --> FetchTopic: Try again
+                            RetryAttempt --> DeadLetter: Max retries
+                            DeadLetter --> [*]
+                    </div>
+                </div>
+
+                <!-- Worker Steps -->
+                <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🔧 Worker Processing Steps</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">1</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">Job Dequeue</h4>
+                                <p class="text-gray-600 mb-2">Worker receives job from BullMQ queue</p>
+                                <div class="code-block text-xs">Job data: {topicId: 1, name: "generate-draft"}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">2</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">Topic Lookup</h4>
+                                <p class="text-gray-600 mb-2">Fetch topic details from database</p>
+                                <div class="code-block text-xs">SELECT * FROM topics WHERE id = 1</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">3</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">Draft Creation</h4>
+                                <p class="text-gray-600 mb-2">Create initial draft record</p>
+                                <div class="code-block text-xs">INSERT INTO drafts (topicId, status: "GENERATING")</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">4</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">AI Generation</h4>
+                                <p class="text-gray-600 mb-2">Call AI service and track timing</p>
+                                <div class="code-block text-xs">const startTime = Date.now();
+const content = await aiService.generateLinkedinPost(title, details);
+const aiResponseTime = Date.now() - startTime;</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">5</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">Result Storage</h4>
+                                <p class="text-gray-600 mb-2">Update draft with generated content</p>
+                                <div class="code-block text-xs">UPDATE drafts SET 
+  content = "...",
+  status = "COMPLETED", 
+  aiResponseTime = 15420
+WHERE id = 123</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-green-500 text-white rounded-full w-10 h-10 flex items-center justify-center flex-shrink-0 font-bold">✓</div>
+                            <div class="flex-1">
+                                <h4 class="font-semibold text-lg">Job Completion</h4>
+                                <p class="text-gray-600 mb-2">Mark BullMQ job as completed</p>
+                                <div class="code-block text-xs">Logger: "Draft generation completed successfully for topic ID: 1"</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Handling -->
+                <div class="bg-red-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-red-800">🚨 Error Handling & Retries</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium mb-2">Retry Configuration</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• 3 maximum retry attempts</li>
+                                <li>• Exponential backoff: 2s, 4s, 8s</li>
+                                <li>• Dead letter queue for failed jobs</li>
+                                <li>• Comprehensive error logging</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Failure Scenarios</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Ollama server unavailable</li>
+                                <li>• Database connection errors</li>
+                                <li>• Invalid topic ID</li>
+                                <li>• AI generation timeout</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cheat Sheet Section -->
+        <section id="cheatsheet" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">📋 Quick Reference Cheat Sheet</h2>
+                
+                <!-- One-Page Summary -->
+                <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">⚡ One-Page Summary</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-semibold mb-2">System Flow:</h4>
+                            <p class="text-sm mb-4 font-mono bg-white p-2 rounded">CLIENT → API → QUEUE → WORKER → AI → DATABASE</p>
+                            
+                            <h4 class="font-semibold mb-2">Key Timings:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• Queue Response: 50ms</li>
+                                <li>• AI Generation: 15s</li>
+                                <li>• Status Check: 10ms</li>
+                                <li>• Content Fetch: 10ms</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Status Flow:</h4>
+                            <p class="text-sm mb-4 font-mono bg-white p-2 rounded">GENERATING → COMPLETED/FAILED</p>
+                            
+                            <h4 class="font-semibold mb-2">Key Benefits:</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>• ⚡ Non-blocking API</li>
+                                <li>• 📈 Scalable architecture</li>
+                                <li>• 🔄 Smart retries</li>
+                                <li>• 📊 Performance tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Endpoints -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🎯 Core Endpoints</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="border p-3 text-left">Method</th>
+                                    <th class="border p-3 text-left">Endpoint</th>
+                                    <th class="border p-3 text-left">Purpose</th>
+                                    <th class="border p-3 text-left">Time</th>
+                                    <th class="border p-3 text-left">Response</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="border p-3 text-sm"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">POST</span></td>
+                                    <td class="border p-3 text-sm font-mono">/topics</td>
+                                    <td class="border p-3 text-sm">Create topic</td>
+                                    <td class="border p-3 text-sm">100ms</td>
+                                    <td class="border p-3 text-sm">Topic object</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="border p-3 text-sm"><span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">POST</span></td>
+                                    <td class="border p-3 text-sm font-mono">/topics/:id/generate</td>
+                                    <td class="border p-3 text-sm">Queue AI draft</td>
+                                    <td class="border p-3 text-sm">50ms</td>
+                                    <td class="border p-3 text-sm">Job queued</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="border p-3 text-sm"><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">GET</span></td>
+                                    <td class="border p-3 text-sm font-mono">/draft-status/topic/:id/latest</td>
+                                    <td class="border p-3 text-sm">Check status</td>
+                                    <td class="border p-3 text-sm">10ms</td>
+                                    <td class="border p-3 text-sm">Status + timing</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="border p-3 text-sm"><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">GET</span></td>
+                                    <td class="border p-3 text-sm font-mono">/drafts/:id</td>
+                                    <td class="border p-3 text-sm">Get content</td>
+                                    <td class="border p-3 text-sm">10ms</td>
+                                    <td class="border p-3 text-sm">Full draft</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="border p-3 text-sm"><span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">GET</span></td>
+                                    <td class="border p-3 text-sm font-mono">/queue/status</td>
+                                    <td class="border p-3 text-sm">Monitor queue</td>
+                                    <td class="border p-3 text-sm">10ms</td>
+                                    <td class="border p-3 text-sm">Queue metrics</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Memory Aids -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🧠 Memory Aids</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-yellow-50 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">🏪 Restaurant Analogy</h4>
+                            <p class="text-sm">Customer (Client) → Waiter (API) → Kitchen Ticket (Queue) → Chef (Worker) → Special Recipe (AI) → Food Storage (Database)</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">🎨 Color Coding</h4>
+                            <ul class="text-sm space-y-1">
+                                <li>🔴 Red: Client actions (immediate)</li>
+                                <li>🟡 Yellow: Queue operations (fast)</li>
+                                <li>🔵 Blue: AI processing (slow)</li>
+                                <li>🟢 Green: Database operations (medium)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">📝 Acronym: TQADW</h4>
+                            <ul class="text-sm space-y-1">
+                                <li><strong>T</strong>opics</li>
+                                <li><strong>Q</strong>ueue</li>
+                                <li><strong>A</strong>I</li>
+                                <li><strong>D</strong>rafts</li>
+                                <li><strong>W</strong>orker</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Commands -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">⚡ Quick Commands</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <h4 class="font-medium mb-2">Development:</h4>
+                            <div class="space-y-2">
+                                <div class="code-block text-xs">npm run start:dev</div>
+                                <div class="code-block text-xs">npx prisma studio</div>
+                                <div class="code-block text-xs">npx prisma generate</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Testing:</h4>
+                            <div class="space-y-2">
+                                <div class="code-block text-xs">node monitor-drafts.js 1</div>
+                                <div class="code-block text-xs">curl http://localhost:3000/queue/status</div>
+                                <div class="code-block text-xs">curl http://localhost:3000/drafts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testing Section -->
+        <section id="testing" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">🧪 Testing Guide</h2>
+                
+                <!-- Quick Test Commands -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">⚡ Quick Testing Commands</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">📝 Create Topic</h4>
+                            <div class="code-block text-sm">curl -X POST http://localhost:3000/topics \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Test Topic","details":["detail1","detail2"]}'</div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">🚀 Generate Draft</h4>
+                            <div class="code-block text-sm">curl -X POST http://localhost:3000/topics/1/generate</div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">📊 Check Status</h4>
+                            <div class="code-block text-sm">curl http://localhost:3000/draft-status/topic/1/latest</div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">📄 Get Content</h4>
+                            <div class="code-block text-sm">curl http://localhost:3000/drafts/1</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testing Workflow -->
+                <div class="bg-blue-50 rounded-lg p-6 mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🔄 Complete Testing Workflow</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Step 1: Start Services</h4>
+                            <div class="code-block text-sm mb-2"># Start NestJS server
+npm run start:dev
+
+# Start Redis (if not running)
+redis-server
+
+# Start Ollama (if not running)
+ollama serve</div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Step 2: Create Test Topic</h4>
+                            <div class="code-block text-sm mb-2">curl -X POST http://localhost:3000/topics \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Async Architecture","details":["queues","workers","scaling"]}'</div>
+                            <p class="text-sm text-gray-600">Expected: Topic object with ID</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Step 3: Queue Draft Generation</h4>
+                            <div class="code-block text-sm mb-2">curl -X POST http://localhost:3000/topics/1/generate</div>
+                            <p class="text-sm text-gray-600">Expected: {"message": "queued", "jobId": "123", "topicId": 1}</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Step 4: Monitor Progress</h4>
+                            <div class="code-block text-sm mb-2"># Check status every 2 seconds
+watch -n 2 'curl -s http://localhost:3000/draft-status/topic/1/latest | jq .'
+
+# Or use monitoring script
+node monitor-drafts.js 1</div>
+                            <p class="text-sm text-gray-600">Expected: Status changes from GENERATING → COMPLETED</p>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg p-4">
+                            <h4 class="font-semibold mb-2">Step 5: Verify Results</h4>
+                            <div class="code-block text-sm mb-2"># Get final content
+curl http://localhost:3000/drafts/1
+
+# Check queue health
+curl http://localhost:3000/queue/status</div>
+                            <p class="text-sm text-gray-600">Expected: Full LinkedIn post with aiResponseTime</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Scenarios -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-green-50 rounded-lg p-6">
+                        <h4 class="font-semibold mb-3 text-green-800">✅ Success Scenarios</h4>
+                        <ul class="text-sm space-y-2">
+                            <li>• Normal draft generation flow</li>
+                            <li>• Multiple concurrent requests</li>
+                            <li>• Large topic details</li>
+                            <li>• Queue status monitoring</li>
+                            <li>• Draft retrieval by topic</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-red-50 rounded-lg p-6">
+                        <h4 class="font-semibold mb-3 text-red-800">❌ Error Scenarios</h4>
+                        <ul class="text-sm space-y-2">
+                            <li>• Invalid topic ID</li>
+                            <li>• Ollama server down</li>
+                            <li>• Database connection lost</li>
+                            <li>• Redis connection failed</li>
+                            <li>• AI generation timeout</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Monitoring Section -->
+        <section id="monitoring" class="content-section hidden">
+            <div class="bg-white rounded-xl shadow-lg p-8 mb-8">
+                <h2 class="text-3xl font-bold mb-6 text-gray-800">📊 Monitoring & Tools</h2>
+                
+                <!-- Development Tools -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">🛠️ Development Tools</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">📊 Real-time Monitoring</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Monitor Draft Generation:</p>
+                                    <div class="code-block text-xs">node monitor-drafts.js 1</div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Queue Health Check:</p>
+                                    <div class="code-block text-xs">curl http://localhost:3000/queue/status</div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Job Status Tracking:</p>
+                                    <div class="code-block text-xs">curl http://localhost:3000/queue/job/123</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-green-50 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">🗄️ Database Tools</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Database Browser:</p>
+                                    <div class="code-block text-xs">npx prisma studio</div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Generate Prisma Client:</p>
+                                    <div class="code-block text-xs">npx prisma generate</div>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-sm mb-1">Run Migrations:</p>
+                                    <div class="code-block text-xs">npx prisma migrate dev</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monitoring Dashboard -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">📈 Monitoring Dashboard</h3>
+                    <p class="text-sm text-gray-600 mb-4">Real-time metrics will be populated from actual monitoring endpoints</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">Queue Metrics</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Waiting Jobs:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Active Jobs:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Completed:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Failed:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">AI Performance</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Avg Response Time:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Success Rate:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Total Generated:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Model:</span>
+                                    <span class="font-mono">llama3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-6">
+                            <h4 class="font-semibold mb-3">System Health</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>API Response:</span>
+                                    <span class="font-mono text-green-600">Healthy</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Redis:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>PostgreSQL:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Ollama:</span>
+                                    <span class="font-mono">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Log Analysis -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4">📝 Log Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white rounded p-4">
+                            <h4 class="font-medium mb-2">Sample Worker Logs:</h4>
+                            <div class="code-block text-xs">[2026-05-10T03:30:15.123Z] INFO: Starting AI draft generation for topic ID: 1
+[2026-05-10T03:30:15.125Z] INFO: Found topic: Retry booking architecture
+[2026-05-10T03:30:15.127Z] INFO: Created draft record with ID: 123
+[2026-05-10T03:30:15.128Z] INFO: Calling AI service to generate content...
+[2026-05-10T03:30:30.548Z] INFO: AI generation completed. Content length: 1660, Time taken: 15420ms
+[2026-05-10T03:30:30.550Z] INFO: Draft generation completed successfully for topic ID: 1</div>
+                        </div>
+                        
+                        <div class="bg-white rounded p-4">
+                            <h4 class="font-medium mb-2">Sample API Logs:</h4>
+                            <div class="code-block text-xs">[2026-05-10T03:30:10.045Z] INFO: Enqueuing draft generation for topic ID: 1
+[2026-05-10T03:30:10.047Z] INFO: Job enqueued with ID: 123 for topic ID: 1
+[2026-05-10T03:30:25.123Z] INFO: GET /draft-status/topic/1/latest - Status: GENERATING
+[2026-05-10T03:30:30.555Z] INFO: GET /draft-status/topic/1/latest - Status: COMPLETED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-8 mt-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center">
+                <h3 class="text-2xl font-bold mb-2">🚀 LinkedIn Autopilot</h3>
+                <p class="text-gray-400 mb-4">Async AI Architecture - Complete Workflow Guide</p>
+                <div class="flex justify-center space-x-6 text-sm">
+                    <span>⚡ Non-blocking API</span>
+                    <span>🤖 AI Integration</span>
+                    <span>📊 Real-time Monitoring</span>
+                    <span>🔄 Queue Processing</span>
+                </div>
+                <div class="mt-6 text-xs text-gray-500">
+                    <p>Generated with ❤️ for scalable AI applications</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div id="scrollToTop" class="scroll-to-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            themeVariables: {
+                primaryColor: '#3b82f6',
+                primaryTextColor: '#fff',
+                primaryBorderColor: '#1e40af',
+                lineColor: '#6b7280',
+                secondaryColor: '#f3f4f6',
+                tertiaryColor: '#e5e7eb'
+            }
+        });
+
+        // Navigation functionality
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active');
+                if (btn.dataset.section === sectionName) {
+                    btn.classList.add('nav-active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show overview by default
+        showSection('overview');
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const sections = ['overview', 'workflow', 'architecture', 'apis', 'database', 'worker', 'cheatsheet', 'testing', 'monitoring'];
+            const currentSection = document.querySelector('.content-section:not(.hidden)').id;
+            const currentIndex = sections.indexOf(currentSection);
+            
+            if (e.key === 'ArrowRight' && currentIndex < sections.length - 1) {
+                showSection(sections[currentIndex + 1]);
+            } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                showSection(sections[currentIndex - 1]);
+            }
+        });
+
+        // Scroll to top functionality
+        window.addEventListener('scroll', () => {
+            const scrollButton = document.getElementById('scrollToTop');
+            if (window.pageYOffset > 300) {
+                scrollButton.classList.add('visible');
+            } else {
+                scrollButton.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add print functionality
+        function printSection() {
+            window.print();
+        }
+
+        // Add search functionality (bonus)
+        function searchContent() {
+            const searchTerm = prompt('Search documentation:');
+            if (searchTerm) {
+                // Simple search implementation
+                const sections = document.querySelectorAll('.content-section');
+                sections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    if (text.includes(searchTerm.toLowerCase())) {
+                        section.classList.remove('hidden');
+                        const sectionId = section.id;
+                        showSection(sectionId);
+                        return;
+                    }
+                });
+                alert('No results found for: ' + searchTerm);
+            }
+        }
+
+        // Console welcome message
+        console.log('%c🚀 LinkedIn Autopilot - Complete Workflow Guide', 'font-size: 20px; color: #3b82f6; font-weight: bold;');
+        console.log('%cNavigate sections using arrow keys or click tabs', 'font-size: 14px; color: #6b7280;');
+        console.log('%cPress Ctrl+P to print this guide', 'font-size: 14px; color: #6b7280;');
+    </script>
+</body>
+</html>
