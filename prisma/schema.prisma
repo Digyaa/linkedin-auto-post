@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Topic {
+  id        Int      @id @default(autoincrement())
+  title     String
+  details   Json
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+  drafts    Draft[]
+}
+
+model Draft {
+  id             Int      @id @default(autoincrement())
+  topicId        Int
+  content        String?
+  status         String   @default("GENERATING")
+  aiResponseTime Int?     // Time in milliseconds for AI generation
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  topic          Topic    @relation(fields: [topicId], references: [id])
+}
